@@ -1,0 +1,164 @@
+body{--night:#050914;--deep:#080F1C;--panel:#0D1626;--soft:#152238;--cyan:#00E5FF;--blue:#2563EB;--gold:#FFD700;--ok:#22C55E;--bad:#EF4444;--ink:#F8FAFC;--muted:#94A3B8;background:var(--night)}
+body[data-screen]:not([data-screen=GAMEPLAY]):not([data-screen=PAUSED]) #app{visibility:hidden}
+body:not([data-screen=GAMEPLAY]) #app{pointer-events:none}
+#arena .first-over{line-height:1.55;color:#f8fafc;padding-inline-start:1.5em}
+#arena .first-over li{margin-block:.65em}
+#arena .first-over strong{color:#00e5ff}
+body :is(button,input,select,summary,a):focus-visible{outline:3px solid #ffd700!important;outline-offset:3px}
+@media(max-width:800px){#arena header small{display:none}#arena .grid label{min-width:0;overflow-wrap:anywhere}}
+body[data-screen=GAMEPLAY] #arena{display:none}
+#arena,dialog,.notice{color:var(--ink);font:clamp(14px,1.08vw,19px)/1.45 "Segoe UI",Arial,sans-serif}
+#arena{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(90deg,#050914f5,#05091499 55%,#05163155),url(/bowl.svg) center/cover fixed;padding:3vh 5vw 5vh}
+body[data-screen=PAUSED] #arena{background:#050914b8}
+#arena header,.row,#arena nav,.modes,dialog form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#arena header{border-bottom:1px solid #a4d8ff44;padding-bottom:2vh;margin-bottom:3vh}
+#signal{margin-left:auto;color:var(--cyan);font-style:normal;font-weight:700;font-size:.85em}
+#arena article,.splash,dialog[open]{animation:enter .26s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes sweep{50%{filter:drop-shadow(0 0 14px #00e5ff88);transform:translateX(5px)}}
+.brand6{font:italic 1000 2em Arial;letter-spacing:-.055em;display:inline-flex;align-items:center;gap:.28em}
+.brand6 img{width:1.15em}
+.splash{display:grid;place-items:center;gap:20px;padding-top:22vh}
+.splash .brand6{font-size:clamp(40px,8vw,150px);animation:sweep 2s infinite}
+.splash #signal{margin:auto}
+#arena :is(h1,h2,h3,strong),dialog h2{font-family:Arial,sans-serif;font-weight:1000;font-style:italic;text-transform:uppercase;letter-spacing:-.045em;line-height:1}
+#arena h1{font-size:clamp(48px,min(7.2vw,11vh),144px);line-height:.91;margin:2vh 0 3vh}
+#arena em,#arena small{color:var(--cyan)}
+#arena small{letter-spacing:.13em;font-weight:800;text-transform:uppercase}
+#arena h2,dialog h2{font-size:2.35em}
+#arena h3{font-size:1.36em;margin-bottom:12px}
+#arena .row{margin-bottom:2vh}
+.hero{padding:2vh 0 5vh}
+#arena button,dialog button{color:inherit;font:700 .97em "Segoe UI",sans-serif;cursor:pointer;border:1px solid #93bce040;background:#12243be6;padding:.68em 1.15em;border-radius:5px;transition:transform .16s,background .16s,border-color .16s}
+#arena .primary,dialog .primary,#arena .selected{background:var(--cyan);color:var(--night);font-weight:900}
+#arena .big{font:italic 1000 1.45em Arial;transform:skew(-7deg);padding:.75em 2em;margin-right:1em}
+#arena button:hover,dialog button:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 8px 24px #00e5ff22}
+#arena button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#arena .mode{position:relative;isolation:isolate;overflow:hidden;flex:1 1 185px;display:grid;text-align:left;gap:.58em;padding:1.5em;background:linear-gradient(125deg,#10284a,#081323ed);border-left:4px solid var(--cyan)}
+.glyph{width:2.4em;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.mode .glyph{position:absolute;right:3%;top:8%;width:40%;opacity:.2;color:var(--cyan);z-index:-1;transform:rotate(-10deg)}
+#arena .mode:hover{background:linear-gradient(125deg,#2563eb,#05255b)}
+#arena strong{font-size:1.45em}
+#arena nav{margin:2.5vh 0}
+.sub,.mode span,#arena p{color:#bfd1e8}
+.pane,dialog{padding:1.4em;background:#0d192bef;border:1px solid #aac9ff30;border-top:2px solid var(--blue);border-radius:6px;min-width:0}
+.pane button,dialog form{margin:6px 6px 0 0}
+dialog{margin:auto;max-width:min(92vw,660px)}
+dialog::backdrop{background:#020712cf}
+.notice:not(:empty){position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);background:var(--deep);border-left:5px solid var(--gold);padding:18px;z-index:99}
+progress{width:100%;height:10px;accent-color:var(--cyan)}
+.splash progress{max-width:420px}
+.grid{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:1em 0}
+#arena label{display:grid;gap:.35em;font-weight:600}
+#arena :is(input,select){font:inherit;min-width:0;width:100%;background:var(--soft);color:white;accent-color:var(--cyan);padding:.6em;border:1px solid #aac9ff55;border-radius:4px}
+#arena input[type=checkbox]{width:2em;height:1.5em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crest{width:4.4em;vertical-align:middle;filter:drop-shadow(0 5px 8px #0006)}
+.versus{display:flex;align-items:center;justify-content:center;gap:2vw;padding:1em 0;background:linear-gradient(100deg,#092659ee,#060e1dea,#431431dd);margin:1em 0}
+.versus em{font:bold italic 2em Arial}
+#arena .picked{box-shadow:inset 0 -4px var(--cyan);background:#143969}
+.team .crest{float:left;margin-right:1em}
+#arena .team{text-align:left}
+#arena .team progress{display:block;margin:4px 0}
+.broadcast{position:absolute;top:15px;right:14px;width:min(26vw,325px);background:linear-gradient(115deg,#0c2041fa,#030c1bef);border-bottom:3px solid var(--cyan);color:white;font:600 clamp(12px,1vw,18px)/1.65 "Segoe UI";padding:.75em;z-index:22}
+.broadcast b{border-left:4px solid;padding:0 6px;font-size:1.14em}
+body[data-screen] .match-score{top:clamp(112px,9vw,172px)!important;right:14px!important;min-width:0!important;width:min(26vw,325px);padding:6px!important}
+body[data-screen] .match-score>div:nth-child(-n+3){display:none}
+#scoreMessage{margin:0!important}
+body[data-screen] .match-controls button:nth-child(2){display:none}
+#feed .camera-preview{position:static;width:100%;max-width:500px;max-height:none;visibility:visible}
+#arena .grid .mode{min-height:160px}
+.broadcast progress{height:5px;display:block}
+.scroll{overflow:auto}#arena table{border-collapse:collapse;width:100%}#arena td,#arena th{padding:.55em;text-align:right;border-bottom:1px solid #ffffff26}
+#arena summary{cursor:pointer;font-weight:700}
+.trophy{width:7em;filter:drop-shadow(0 0 20px #ffd70055)}
+.gold{color:var(--gold);text-align:center;animation:enter .5s both}
+.badge{display:inline-grid;place-items:center;background:linear-gradient(140deg,#fff,#ffd700 60%,#e78315);clip-path:polygon(50% 0,100% 22%,90% 80%,50% 100%,10% 80%,0 22%);width:2.4em;height:2.6em;color:#081428;font-weight:1000;font-style:italic}
+#arena progress::-webkit-progress-value{transition:width .4s}
+#arena .player{float:right;width:22%;background:linear-gradient(115deg,#061125aa,#0e2555cc);padding:1em;border-right:3px solid var(--cyan)}
+@media(max-width:900px){#arena .player{float:none;width:auto}}
+.ring{margin:1em auto;display:grid;place-items:center;width:7em;height:7em;border-radius:50%;background:radial-gradient(circle,#0d192b 59%,transparent 60%),conic-gradient(var(--cyan) var(--p),#294063 0)}
+.reduce *{animation:none!important;transition:none!important}
+.no-timing .cue6,.camera-preview.collapsed img{display:none}
+#arena input[type=checkbox]{appearance:none;width:3em;height:1.5em;background:radial-gradient(circle at 25%,white 23%,transparent 25%),#43526a;border-radius:20px;cursor:pointer}
+#arena input:checked{background:radial-gradient(circle at 75%,#050914 23%,transparent 25%),var(--cyan)}
+
+/* Match graphics anchor to the side rails, leaving the wicket lane open. */
+body[data-screen] .match-status,body[data-screen] .match-score,.camera-preview,.bowling-settings,.view-tools{
+ background:linear-gradient(115deg,#061125fa,#0c203bed)!important;border:1px solid #81d8ff47;border-radius:5px;font-family:"Segoe UI",Arial,sans-serif!important
+}
+body[data-screen] .match-status{left:14px!important;top:15px!important;border-left:4px solid var(--cyan);font-weight:600;padding:12px!important}
+#modelStatus,#batStatus{font-size:.86em;color:var(--muted)}
+#shotStatus,.cue6{font-size:1.14em}
+#contact6:not(:empty){padding-bottom:6px;background:linear-gradient(to right,var(--gold) var(--timing),#33465c var(--timing)) bottom/100% 4px no-repeat}
+.perfect,.sweet,.notice:not(:empty){animation:pulse .5s}
+@keyframes pulse{from{filter:brightness(2)}}
+body[data-screen] .match-controls{left:14px!important;bottom:16px!important;transform:none!important;width:fit-content;max-width:43vw;justify-content:start!important;gap:6px!important}
+.match-controls button,.lens{border:0;border-radius:4px!important;background:var(--soft)!important;color:white;cursor:pointer;font:700 clamp(11px,1vw,16px) "Segoe UI";padding:.75em 1em!important}
+.match-controls button:last-child{background:var(--cyan)!important;color:#051021!important}
+.view-tools{left:14px;bottom:74px}
+.camera-preview{bottom:16px;right:14px;font:600 clamp(11px,.9vw,16px)/1.45 "Segoe UI";color:white;padding-bottom:6px;max-width:24vw}
+.camera-preview>div{display:inline-block;width:50%;padding-left:.55em}
+.camera-preview img{max-height:28vh}
+.lens{width:100%;color:var(--cyan);pointer-events:auto;padding:5px!important}
+.camera-preview figcaption{font-size:10px}
+#feed .camera-preview{max-width:100%}
+#feed .camera-preview img{display:block;max-height:40vh}
+#feed .lens{display:none}
+body[data-screen=MATCH_RESULT] .pane{max-width:880px;margin:auto;text-align:center;background:linear-gradient(135deg,#0c213f,#070f1e);animation:enter .48s}
+body[data-screen=MATCH_RESULT] .pane h3:first-child{font-size:clamp(42px,6vw,96px);color:#c3d3ed}
+body[data-screen=MATCH_RESULT] [data-result=Victory] .pane h3:first-child,.gold h2{color:var(--gold);text-shadow:0 0 30px #ffb90055}
+body[data-screen=MATCH_RESULT] [data-result=Tie] .pane h3:first-child{color:var(--cyan)}
+body[data-screen=MATCH_RESULT] .pane p{margin:.6em}
+body[data-screen=PAUSED] .pane{margin:14vh auto 0;max-width:650px}
+#arena .team,#arena .mode{transition:background .25s,box-shadow .25s,transform .2s}
+#arena .team:hover{border-color:var(--gold)}
+#arena .team .crest{transition:transform .24s}
+#arena .picked .crest{transform:scale(1.1)}
+#arena .pane progress{animation:grow .55s;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+ body[data-screen=MAIN_MENU]:not(.reduce) #arena{animation:pan 22s ease-in-out alternate infinite}
+ @keyframes pan{from{background-position:center,42% 40%}to{background-position:center,58% 60%}}
+}
+@media(max-height:700px),(max-width:1100px){
+ .camera-preview>div{width:auto;font-size:10px}
+ .camera-preview img{max-height:22vh}
+ .broadcast{font-size:11px}
+ .match-controls button{padding:7px!important}
+ .view-tools{bottom:60px}
+}
+@media(max-width:800px){
+ #arena{padding:2vh 3vw}
+ .versus{font-size:11px}
+ .camera-preview{max-width:32vw}
+ body[data-screen] .match-controls{max-width:58vw}
+ .broadcast{width:30vw}
+ .view-tools{bottom:90px}
+}
+
+.training6 .match-score{display:none}
+body[data-screen=MATCH_RESULT] #arena .pane>h3:first-child{font-size:clamp(38px,5.5vw,88px);letter-spacing:-.05em;animation:enter .5s both}
+#arena[data-result=Victory] .pane>h3:first-child{background:linear-gradient(110deg,#d69512,#fff4af,#ffd700);background-clip:text;color:transparent}
+#arena[data-result=Tie] .pane>h3:first-child{color:var(--cyan)}
+body[data-screen=MATCH_RESULT] #arena .pane>h3:not(:first-child){margin-top:.65em}
+#arena .gold:before,body[data-screen=MATCH_RESULT] #arena[data-result=Victory] .pane:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,gold 1px,transparent 2px) 0 0/43px 91px;animation:confetti 2s forwards}
+@keyframes confetti{to{background-position:70px 310px;opacity:0}}
+#arena .pane + .pane,.row+.pane,#arena button+.pane,#arena button+h3{margin-top:1em}
+#arena h3+progress{margin:.8em 0}
+#arena .pane button{margin-top:1em}
+#arena .pane summary:hover{color:var(--cyan)}
+body.reduce #arena .pane:before,body.reduce #arena .gold:before{display:none}
+#arena .player{border-radius:5px}
+@media(prefers-reduced-motion:reduce){#arena .pane:before,#arena .gold:before{display:none}}
+
+#arena [tabindex="-1"]:focus{outline:none}
+.unsaved #arena header:after{content:"Unsaved • Export in Settings";color:var(--gold);font-weight:bold}
+@media(min-width:1000px){body[data-screen] .match-controls{bottom:32px!important}.view-tools{bottom:92px}}
+#arena .pane>h3{overflow-wrap:anywhere}
+#arena .row>span{display:flex;flex-direction:column;align-items:center;gap:.3em}
+#arena .hero{position:relative}
+#arena .player{position:relative;z-index:1}
+@media(max-height:780px){body[data-screen=MATCH_SETUP] #arena .versus{padding:.5em;margin:.55em 0}
+body[data-screen=MATCH_SETUP] #arena .grid{gap:.5em;margin:.6em 0}}

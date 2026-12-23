@@ -1,0 +1,221 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  position: relative;
+}
+
+.bowling-settings {
+  position: absolute;
+  z-index: 21;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(355px, 38vw);
+  padding: 10px 14px;
+  background: #081519ed;
+  color: white;
+  font: 12px/1.6 Arial, sans-serif;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  max-height: 60vh;
+  overflow: auto;
+}
+.bowling-settings summary { cursor: pointer; color: #ffdc75; }
+.bowling-settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.bowling-settings select, .bowling-settings input {
+  width: 58%;
+  padding: 4px;
+  border-radius: 5px;
+  accent-color: #66ff99;
+  text-transform: capitalize;
+}
+
+.power-track {
+  height: 6px;
+  background: #ffffff30;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.power-track > div {
+  height: 100%;
+  background: #66ffad;
+  transform-origin: left;
+  transition: transform 180ms ease-out;
+}
+
+.camera-preview {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: min(24vw, 34vh, 320px);
+  z-index: 9;
+  pointer-events: none;
+  border: 1px solid #ffffff45;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #091316ed;
+  box-shadow: 0 4px 16px #0004;
+}
+
+.camera-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.camera-preview img:not([src]) {
+  display: none;
+}
+
+.camera-preview figcaption {
+  color: #e1fff1;
+  padding: 7px 10px;
+  font: 600 11px/1.3 Arial, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .camera-preview { bottom: 100px; right: 8px; }
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#game-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: white;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: 35px;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  position: absolute;
+  top: 75px;
+  left: 38px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.match-info {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.match-info span {
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+}
+
+.bottom-info {
+  position: absolute;
+  bottom: 25px;
+  left: 35px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* Keep the play area clear between the two HUD rails. */
+.match-status, .match-score {
+  width: min(25vw, 268px);
+  min-width: 0 !important;
+  max-height: calc(100% - 96px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.match-status { font-size: clamp(11px, 1vw, 14px) !important; line-height: 1.5 !important; }
+.recent { margin-top: 8px; white-space: pre-wrap; color: #ffdc75; font-weight: bold; }
+.view-tools, .load-status, .replay-tag {
+  position: absolute;
+  z-index: 32;
+  color: white;
+  background: #081519f2;
+  padding: 10px 14px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  font: 600 13px/1.5 Arial, sans-serif;
+}
+.load-status, .replay-tag { left: 50%; transform: translateX(-50%); top: 22%; pointer-events: none; }
+.view-tools { bottom: 24px; left: 20px; display: flex; align-items: center; gap: 14px; }
+.view-options summary, .replay-control { cursor: pointer; }
+.view-form {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  width: min(300px, 90vw);
+  padding: 12px;
+  background: #081519;
+  border-radius: 10px;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+}
+.view-form label { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; }
+.view-form select, .view-form input { width: 48%; padding: 4px; accent-color: #66ffad; }
+.view-form small { color: #ffdc75; }
+.replay-control { border: none; border-radius: 5px; background: #66ffad; padding: 6px 10px; font-weight: bold; }
+button:disabled { opacity: .55; cursor: default !important; }
+.replaying .match-controls { opacity: .45; }
+.diagnostics { top: 12px !important; max-height: 70vh !important; max-width: 46vw; z-index: 31 !important; }
+.match-controls { width: 46vw; }
+@media (max-width: 1100px), (max-height: 650px) {
+  .match-controls button { padding: 9px 10px !important; font-size: 11px; }
+  .match-score, .match-status { top: 8px !important; padding: 7px !important; font-size: 11px !important; }
+  .match-score { right: 8px !important; max-height: 45vh; }
+  .match-status { left: 8px !important; max-height: calc(100dvh - 130px); }
+  .match-score > div { font-size: 11px !important; margin: 2px 0 !important; }
+  .match-score > div:nth-child(2) { font-size: 22px !important; }
+  .view-tools { left: 8px; bottom: 12px; padding: 6px; gap: 6px; }
+  .camera-preview { right: 8px; bottom: 12px; }
+  .bowling-settings { top: 8px; padding: 6px; }
+}
+@media (max-width: 780px) {
+  .match-controls { width: 100%; bottom: 6px !important; gap: 4px !important; }
+  .match-controls button { padding: 8px 5px !important; font-size: 10px; }
+  .view-tools, .camera-preview { bottom: 52px; }
+  .camera-preview figcaption { display: none; }
+  .camera-preview { max-width: min(25vw, 27vh); }
+  .bowling-settings { font-size: 10px; width: 36vw; }
+  .bowling-settings:has(details[open]) { width: min(95vw, 340px); z-index: 33; }
+  .match-status { font-size: 10px !important; }
+  .recent { white-space: normal; }
+}

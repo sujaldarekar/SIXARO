@@ -1,0 +1,18 @@
+#duel8{width:min(540px,91vw);max-height:88vh;overflow:auto;background:linear-gradient(135deg,#102b51,#061327);color:#f5f9ff;border:1px solid #285275;border-top:4px solid #00e0fa;border-radius:14px;font:600 16px/1.45 Segoe UI,sans-serif;padding:24px}
+#duel8::backdrop{background:#010916d9}
+#duel8 small,#duel8 b,#info8{color:#53e6fb}
+#duel8 h2{margin:6px 0 16px}
+#duel8 section{background:#ffffff0a;padding:12px;display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+#duel8 [hidden]{display:none}
+#duel8 button,#duel8 input,#duel8 select{font:inherit;border:1px solid #416387;background:#142c49;color:white;padding:9px;margin:4px;border-radius:6px;max-width:95%}
+#duel8 button{cursor:pointer}
+#duel8 button:disabled{opacity:.5}
+#duel8 button:hover,#duel8 button[aria-pressed=true],#mp-start,#mp-ready{color:#04182b!important;background:#07dcea!important}
+#duel8 input{display:block}
+#duel8 #url8{width:94%}
+#duel8 #overs8{width:75px}
+#duel8 :focus-visible{outline:3px solid #fed455}
+#link8{position:fixed;top:14px;left:50%;transform:translateX(-50%);padding:9px 14px;background:#071930ed;color:#92fcff;z-index:60;font:600 14px Segoe UI,sans-serif;max-width:34vw}
+body:has(#link8:not([hidden])) .field7 section[hidden]{display:none}
+body:has(.field7:not([hidden])) .broadcast{font-size:clamp(11px,.85vw,16px)}
+body:has(.field7:not([hidden])) .match-score{top:clamp(166px,13vw,235px)!important}

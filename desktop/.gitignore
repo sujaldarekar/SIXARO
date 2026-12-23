@@ -1,0 +1,5 @@
+cache/
+SIXARO-Setup.exe
+SIXARO-Local-Preview.exe
+SIXARO-Setup-*-x64.exe
+__pycache__/

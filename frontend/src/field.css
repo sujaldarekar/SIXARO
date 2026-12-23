@@ -1,0 +1,18 @@
+.format7{padding:6px 0;gap:12px;font-size:14px}
+.format7 label{display:flex;align-items:center;gap:8px}
+.field7{position:absolute;z-index:26;left:14px;bottom:78px;display:flex;align-items:flex-end;gap:9px;max-width:43vw;color:#effaff;font:600 clamp(11px,.94vw,15px)/1.4 "Segoe UI"}
+.field7 [hidden],.field7[hidden]{display:none}
+body:has(.field7:not([hidden])) .view-tools{left:auto;right:30%;bottom:16px}
+body:has(.field7:not([hidden])) .bowling-settings{display:none}
+.field7 canvas{width:min(12vw,16vh);border:2px solid #94ffef;border-radius:50%;background:#061e2b}
+.field7>div{background:#07182ef5;padding:10px;border-left:3px solid #00e5ff;border-radius:5px;max-width:24vw}
+.field7 strong{color:#ffcf54}
+.field7 section{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.field7 label{text-transform:capitalize;min-width:0}
+.field7 select,.field7 input{display:block;width:100%;background:#183454;color:white;border:0;padding:3px}
+.field7 button,.field7 progress{grid-column:1/-1;width:100%;accent-color:#24ebaf}
+.field7 progress{background:linear-gradient(90deg,#213c50 80%,#faca48 80% 90%,#213c50 90%)}
+.field7 button{background:#00ddef;color:#04162a;font-weight:750;border:none;padding:7px}
+body:has(.field7:not([hidden])) .match-score{top:clamp(150px,12vw,220px)!important}
+body:has(.field7:not([hidden])) .match-controls button:first-child{display:none}
+@media(max-height:800px){.field7{bottom:86px}.field7>div{padding:5px}.field7 section{gap:1px}}

@@ -1,0 +1,68 @@
+# SIXARO - Git exclusions
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node dependencies and generated builds
+node_modules/
+frontend/dist/
+.vite/
+
+# Project backups
+/backups/
+
+# Training datasets and outputs
+/dataset/
+/pen_dataset/
+/runs/
+
+# Generated desktop packages
+/desktop/cache/
+/desktop/build/
+/desktop/dist/
+/desktop/*.exe
+/desktop/*.zip
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.temp
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Development reports
+/reports/
+
+# Third-party assets pending redistribution clearance
+*.glb
+*.fbx
+*.blend
+*.blend1
+*.blend2
+*.onnx
+*.pt
+*.task
+*.mp3
+*.wav
+/reports/
+/.github/modernize/
+/.github/
+*.exe.sha256
