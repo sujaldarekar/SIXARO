@@ -1,39 +1,50 @@
-# SIXARO — Asset Requirements
+# SIXARO - Asset Requirements
 
-The SIXARO source code is licensed under AGPL-3.0. Third-party assets remain subject to their respective licenses.
-
-Some binary assets are intentionally excluded from this repository pending redistribution clearance.
+This RC.2 source-only repository intentionally excludes
+binary assets pending redistribution review.
 
 ## Runtime Assets
 
-| File | Required location |
+| Asset | Required location |
 |---|---|
-| Batter model | `frontend/public/models/batter.glb` |
-| Pen detection model | `runs/detect/runs/sixaro_pen/weights/best.onnx` |
-| Hand tracking model | `models/hand_landmarker.task` |
-| Background music | `music/ikoliks_aj-baseball-rugby-cricket-hockey-golf-music-400862.mp3` |
+| Batter model | frontend/public/models/batter.glb |
+| Pen detection model | runs/detect/runs/sixaro_pen/weights/best.onnx |
+| Hand tracking model | models/hand_landmarker.task |
+| Background music | music/ikoliks_aj-baseball-rugby-cricket-hockey-golf-music-400862.mp3 |
 
 ## Development Assets
 
-| File | Required location |
+| Asset | Required location |
 |---|---|
-| Blender authoring model | `frontend/public/models/SIXARO_NEW_BATTER.blend` |
-| YOLO11 base weights | `yolo11n.pt` |
+| Blender authoring model | frontend/public/models/SIXARO_NEW_BATTER.blend |
+| YOLO11 base weights | yolo11n.pt |
+| Training dataset | pen_dataset/ |
 
-## Asset Credits
+## Dataset
 
-- Adobe Mixamo — character and animation assets.
-- Ultralytics YOLO11 — object detection technology.
-- MediaPipe — hand tracking technology.
-- Pixabay — background soundtrack source.
-- SIXARO — custom pen detection dataset and model development.
+Original dataset images and annotations are designated
+CC BY 4.0 under the documented license scope.
 
-## Current Limitations
+The dataset files themselves are not included.
 
-This source-only release is not a complete playable distribution.
+- [License](pen_dataset/LICENSE.md)
+- [Attribution](pen_dataset/ATTRIBUTION.md)
 
-Missing assets may prevent gameplay, automated tests, multiplayer services, soundtrack playback and installer generation.
+## Asset Sources
 
-Asset acquisition instructions and redistribution permissions must be finalized before a complete playable release is published.
+- Adobe Mixamo: Character and animations
+- Ultralytics: YOLO11 technology and base weights
+- MediaPipe: Hand tracking
+- Pixabay: Background soundtrack
+- SIXARO: Custom dataset and pen model development
 
-Third-party assets are not automatically covered by the SIXARO source code license.
+## Limitations
+
+Missing assets may prevent gameplay, automated tests,
+model training, audio playback and installer generation.
+
+Third-party assets are not automatically covered by the
+SIXARO source code license.
+
+Asset acquisition and redistribution requirements must
+be resolved before a complete playable public release.

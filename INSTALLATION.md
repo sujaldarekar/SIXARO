@@ -1,20 +1,29 @@
-# SIXARO Installation Guide
+# SIXARO - Installation Guide
+
+## Important
+
+This is the RC.2 source-only release candidate.
+It does not contain every asset required for gameplay.
+
+The complete Windows installer is not distributed
+through this repository.
 
 ## Prerequisites
 
-- Windows 10 or Windows 11 (64-bit)
+- Windows 10 or 11, 64-bit target
 - Python 3.13
 - Node.js compatible with the project's Vite version
 - Git
-- Webcam
 - WebGL-compatible graphics hardware
-- Microsoft Edge WebView2 Runtime for the desktop application
+- Microsoft Edge WebView2 Runtime for desktop use
+- Webcam and pen for motion-controlled batting
 
-## 1. Open the Project
+The original project was verified on Windows 11.
+Other systems have not been independently verified.
 
-Open PowerShell inside the downloaded SIXARO project directory.
+## 1. Configure Python
 
-## 2. Configure Python
+Open PowerShell inside the project directory.
 
 ```powershell
 python -m venv venv
@@ -23,7 +32,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 3. Install Frontend Dependencies
+## 2. Install Frontend Dependencies
 
 ```powershell
 cd frontend
@@ -31,24 +40,21 @@ npm ci
 cd ..
 ```
 
-## 4. Verify Required Assets
+## 3. Configure Required Assets
 
-Ensure the required runtime assets are available at their configured paths, including:
+See [ASSETS.md](ASSETS.md) for required paths.
 
-- Trained ONNX pen detection model
-- GLB batter model and animations
-- Background music
-- Other required runtime models
+Obtain and use assets according to their respective
+licenses. This repository does not grant additional
+third-party redistribution rights.
 
-Third-party assets must be obtained and used according to their respective licenses.
-
-## 5. Launch SIXARO
+## 4. Launch SIXARO
 
 ```powershell
 & ".\Play SIXARO.cmd"
 ```
 
-The launcher starts the required local services.
+Default local service ports:
 
 | Service | Port |
 |---|---|
@@ -56,17 +62,17 @@ The launcher starts the required local services.
 | Webcam server | 8765 |
 | Multiplayer server | 8770 |
 
-Open http://127.0.0.1:5173/ if the browser does not open automatically.
+Browser address: http://127.0.0.1:5173/
 
-## 6. Run Automated Tests
+## 5. Optional Development Tests
 
-Python backend:
+Python:
 
 ```powershell
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-JavaScript frontend:
+JavaScript:
 
 ```powershell
 cd frontend
@@ -75,16 +81,23 @@ npm run build
 cd ..
 ```
 
-## 7. Troubleshooting
+Tests requiring excluded assets may fail.
+The current source-only RC.2 snapshot has not been
+fully regression-tested.
 
-- Webcam unavailable: Close other applications using the camera.
-- Port already occupied: Stop conflicting services.
-- Pen detection unavailable: Verify the ONNX model path.
-- Missing dependencies: Repeat the Python and frontend installation steps.
-- Graphics issues: Update graphics drivers and verify WebGL support.
+## 6. Troubleshooting
 
-## 8. License
+- Webcam unavailable: Close conflicting applications.
+- Keyboard fallback: Use available keyboard controls
+  when webcam input is unavailable.
+- Port occupied: Stop conflicting local services.
+- Pen detection unavailable: Verify the ONNX model.
+- Missing dependencies: Repeat installation steps.
+- Graphics issues: Verify drivers and WebGL support.
 
-SIXARO's original source code is licensed under AGPL-3.0. Third-party assets and dependencies retain their respective licenses.
+## License
 
-See LICENSE and THIRD_PARTY_NOTICES.md for additional information.
+Original SIXARO source code is licensed under AGPL-3.0.
+Third-party assets retain their respective licenses.
+
+See LICENSE and THIRD_PARTY_NOTICES.md.

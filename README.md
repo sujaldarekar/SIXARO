@@ -2,11 +2,20 @@
 
 **A webcam-controlled 3D cricket game.**
 
-SIXARO transforms an ordinary pen into a virtual cricket controller using computer vision, motion tracking and real-time 3D graphics.
+SIXARO transforms an ordinary pen into a virtual cricket
+controller using computer vision, motion tracking and
+real-time 3D graphics.
+
+## Development Status
+
+- Version: 1.0.0 RC.2
+- Distribution: Source-only release candidate
+- Public playable release: Pending licensing clearance
 
 ## Features
 
 - Webcam-controlled batting
+- Keyboard fallback controls
 - Directional swings and dynamic shot power
 - Realistic cricket physics
 - Advanced bowling and fielding
@@ -15,7 +24,7 @@ SIXARO transforms an ordinary pen into a virtual cricket controller using comput
 - Cinematic cameras and instant replays
 - Background music and audio controls
 - Persistent game progress
-- Standalone Windows application
+- Windows desktop application
 
 ## Technology Stack
 
@@ -31,54 +40,64 @@ SIXARO transforms an ordinary pen into a virtual cricket controller using comput
 
 ## System Requirements
 
-- Windows 10 or 11, 64-bit
-- Webcam
-- Pen for motion-controlled batting
+- Windows 10 or 11, 64-bit target
 - WebGL-compatible graphics hardware
-- Microsoft Edge WebView2 Runtime for the desktop application
+- Webcam and pen for motion-controlled batting
+- Microsoft Edge WebView2 Runtime for desktop use
 
-## Running the Game
+Windows 11 compatibility was verified on the development
+computer. Other computers and Windows 10 have not been
+independently verified.
 
-From the configured project directory, run:
+## Verification History
 
-```powershell
-& ".\Play SIXARO.cmd"
-```
+The original development project passed:
 
-## Development Status
+| Test suite | Result |
+|---|---|
+| JavaScript | 116/116 |
+| Python | 33/33 |
+| Total | 149/149 |
 
-- Version: 1.0.0 RC.1
-- Original project JavaScript tests: 114/114 passed
-- Original project Python tests: 28/28 passed
-- Source-only production build: Passed
-- Public release: Pending licensing verification
+These are historical development results, not fresh
+verification of this source-only repository.
 
-## Publication Status
+External beta testing and two-computer LAN verification
+remain pending.
 
-This repository is a source-only release candidate.
+## Installation
 
-- Source-only JavaScript tests: 98/114 passed.
-- Remaining 16 tests require the excluded 3D batter model.
-- Source-only Python tests have not been verified.
-- Third-party runtime assets are excluded pending redistribution clearance.
-- This repository is not yet a complete playable distribution.
+See [INSTALLATION.md](INSTALLATION.md).
 
-See [ASSETS.md](ASSETS.md) for required assets.
+Required models and other assets are described in
+[ASSETS.md](ASSETS.md).
+
+This repository is not a complete playable distribution.
 
 ## License
 
-SIXARO's original source code is licensed under the GNU Affero General Public License v3.0.
+Original SIXARO source code is licensed under AGPL-3.0.
 
-Third-party models, animations, music and dependencies remain subject to their respective licenses. See THIRD_PARTY_NOTICES.md.
+Original dataset images and annotations are designated
+CC BY 4.0 within the scope of the dataset license.
+
+- [Source code license](LICENSE)
+- [Dataset license](pen_dataset/LICENSE.md)
+- [Dataset attribution](pen_dataset/ATTRIBUTION.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Third-party assets retain their respective licenses.
 
 ## Credits
 
-- Ultralytics  -  object detection technology
-- Adobe Mixamo  -  character and animations
-- Pixabay  -  soundtrack source
-- OpenCV  -  computer vision
-- Three.js  -  3D rendering
+- Developer: Sujal Y. Darekar
+- Ultralytics: Object detection technology
+- Adobe Mixamo: Character and animations
+- MediaPipe: Hand tracking technology
+- Pixabay: Soundtrack source
+- OpenCV: Computer vision
+- Three.js: 3D rendering
 
 ---
 
-**SIXARO  -  Cricket beyond the keyboard.**
+**SIXARO - Cricket beyond the keyboard.**
