@@ -45,9 +45,9 @@ test('all pace, length and movement combinations satisfy the velocity and pitch 
       assert.ok(s.arrival)
     }
 })
-test('fixed clock bounds stalls and gives identical positions at four frame rates', () => {
+test('fixed clock bounds stalls and gives identical positions through 144 Hz', () => {
   const positions = []
-  for (const fps of [20,30,60,120]) {
+  for (const fps of [20,30,60,90,120,144]) {
     const s = delivery(), clock = {remainder:0}
     for (let i=0;i<fps*2;i++) B.tick(clock,1/fps,dt=>B.advance(s,dt))
     positions.push(s)

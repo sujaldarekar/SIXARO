@@ -441,7 +441,8 @@ export class Matchday {
       if(!this.replaying)this.skip()
       return
     }
-    this.playButton.disabled=this.active||!this.config.replay||!this.tape?.frames
+    const disabled=Boolean(this.active||!this.config.replay||!this.tape?.frames)
+    if(this.playButton.disabled!==disabled)this.playButton.disabled=disabled
     if(finished)this.sinceResult+=dt
     const remaining=finished?Math.max(0,Math.min(cooldown,3-this.sinceResult)):cooldown
     const mode=finished?'BATTING':this.active?this.matchCamera:this.config.camera

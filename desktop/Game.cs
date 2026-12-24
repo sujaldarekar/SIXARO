@@ -5,13 +5,11 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyProduct("SIXARO")]
 
 class Game : Form {
     const string home="http://127.0.0.1:5173/";
     readonly string root=AppDomain.CurrentDomain.BaseDirectory;
-    readonly string profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SIXARO","Profile");
+    readonly string profile;
     readonly WebView2 view=new WebView2 { Dock=DockStyle.Fill,DefaultBackgroundColor=Color.FromArgb(5,9,20) };
     readonly Label status=new Label { AutoSize=false,TextAlign=ContentAlignment.MiddleCenter,Dock=DockStyle.Fill };
     readonly Panel splash=new Panel { Dock=DockStyle.Fill };
@@ -32,13 +30,16 @@ class Game : Form {
         }
     }
     Game(){
+        profile=File.Exists(Path.Combine(root,"SIXARO-QA-TEST"))
+            ?Path.Combine(root,"qa-profile")
+            :Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SIXARO","Profile");
         Text="SIXARO"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterScreen; MinimumSize=new Size(960,600);
         ClientSize=new Size(1200,720); AutoScaleMode=AutoScaleMode.Dpi;
         BackColor=Color.FromArgb(5,9,20); ForeColor=Color.White; Font=new Font("Segoe UI",13);
         var title=new Label { Text="SIXARO",Font=new Font("Segoe UI",42,FontStyle.Bold|FontStyle.Italic),ForeColor=Color.Cyan,Dock=DockStyle.Top,Height=155,TextAlign=ContentAlignment.BottomCenter };
         var logo=new PictureBox { Image=Icon.ToBitmap(),SizeMode=PictureBoxSizeMode.CenterImage,Dock=DockStyle.Top,Height=50 };
-        var line=new Label { Text="YOUR SWING. YOUR GAME.     /     1.0.0-rc.1",ForeColor=Color.Gold,Dock=DockStyle.Top,Height=42,TextAlign=ContentAlignment.MiddleCenter };
+        var line=new Label { Text="Cricket beyond the keyboard.     /     "+Release.Version,ForeColor=Color.Gold,Dock=DockStyle.Top,Height=42,TextAlign=ContentAlignment.MiddleCenter };
         splash.Controls.AddRange(new Control[]{status,bar,retry,line,title,logo});
         Controls.AddRange(new Control[]{view,splash});
         view.Hide(); retry.Hide();
@@ -64,7 +65,7 @@ class Game : Form {
         try{BeginInvoke(new Action(()=>{if(backend==p)action();}));}catch(InvalidOperationException){}
     }
     void StartGame(){
-        failed=false;detail="";retry.Hide();bar.Value=0;timeout.Start();
+        Text="SIXARO";failed=false;detail="";retry.Hide();bar.Value=0;timeout.Start();
         status.ForeColor=Color.White;status.Text="Starting local services...";
         try{
             var p=backend=new Process();
@@ -77,8 +78,12 @@ class Game : Form {
                 string v=e.Data??"";
                 if(v.StartsWith("!"))Fail(v.Substring(1));
                 if(!v.StartsWith("@"))return;
+                if(v=="@Keyboard ready"||v=="@Webcam offline"){
+                    Text="SIXARO - Webcam unavailable. Keyboard mode (restart to retry camera)";
+                    if(v=="@Webcam offline")return;
+                }
                 bar.Value++;status.Text=v.Substring(1)+"\r\nF10  Display settings      F11  Fullscreen";
-                if(v=="@Webcam ready")Open(p);
+                if(v=="@Webcam ready"||v=="@Keyboard ready")Open(p);
             });
             p.ErrorDataReceived+=(s,e)=>{if(!String.IsNullOrEmpty(e.Data))detail=e.Data;};
             p.EnableRaisingEvents=true;

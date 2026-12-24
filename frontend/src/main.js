@@ -1218,6 +1218,7 @@ const clock = new THREE.Clock()
 
 const handWorldPosition = new THREE.Vector3()
 const handWorldQuaternion = new THREE.Quaternion()
+const handWorldScale = new THREE.Vector3()
 
 const BATTER_POSITION_X = BALL_X
 const BATTER_POSITION_Z = -12
@@ -2247,11 +2248,9 @@ function attachBatToHand() {
 function updateBatAttachment() {
   if (!batter || !handBone || !cricketBat) return
 
-  batter.updateMatrixWorld(true)
-
-  handBone.getWorldPosition(handWorldPosition)
-
-  handBone.getWorldQuaternion(handWorldQuaternion)
+  // Contact needs only the hand's ancestor chain. Rendering updates the full rig.
+  handBone.updateWorldMatrix(true, false)
+  handBone.matrixWorld.decompose(handWorldPosition, handWorldQuaternion, handWorldScale)
 
   batPositionOffset
     .copy(BAT_HAND_POSITION_OFFSET)
@@ -2567,6 +2566,10 @@ if(typeof MutationObserver!=='undefined'){
     document.removeEventListener('visibilitychange',syncPreview)
   })
 }
+function setStatusText(node, text) {
+  if (node.textContent !== text) node.textContent = text
+}
+
 function connectWebcam() {
   if (shuttingDown) return
 
@@ -2602,7 +2605,7 @@ function connectWebcam() {
       if (previewURL) URL.revokeObjectURL(previewURL)
       previewURL = URL.createObjectURL(event.data.slice(0, event.data.size, 'image/jpeg'))
       cameraImage.src = previewURL
-      cameraCaption.textContent = 'LIVE CAMERA  ·  R to reset tracking'
+      setStatusText(cameraCaption, 'LIVE CAMERA  ·  R to reset tracking')
       return
     }
     const receipt = performance.now()
@@ -2613,20 +2616,18 @@ function connectWebcam() {
       if(data.swing_detected&&data.swing_id!=null&&!document.body.classList.contains('reduce'))
         preview.animate?.([{borderColor:'#00e5ff',boxShadow:'0 0 18px #00e5ff'},{borderColor:'#54728a'}],{duration:450})
 
-      penStatus.textContent = data.selected
+      setStatusText(penStatus, data.selected
         ? 'PEN: DETECTED'
-        : 'PEN: NOT DETECTED'
+        : 'PEN: NOT DETECTED')
 
       penStatus.style.color = data.selected
         ? '#66ff99'
         : '#ff7777'
 
-      speedStatus.textContent =
-        `SPEED: ${Shot.speed(data.speed).toFixed(1)} px/s`
+      setStatusText(speedStatus, `SPEED: ${Shot.speed(data.speed).toFixed(1)} px/s`)
 
       if (data.direction) {
-        directionStatus.textContent =
-          `PEN DIRECTION: ${String(data.direction).toUpperCase()}`
+        setStatusText(directionStatus, `PEN DIRECTION: ${String(data.direction).toUpperCase()}`)
       }
 
     } catch (error) {
@@ -2951,7 +2952,7 @@ function updateGuidance() {
     const wait = arrival - lead - reaction
     const message = wait > 0 ? 'In ' + wait.toFixed(2) + ' s' :
       wait >= -reaction ? 'SWING NOW' : 'Late'
-    element.textContent = label + ': ' + message
+    setStatusText(element, label + ': ' + message)
     element.style.color = message === 'SWING NOW' ? '#66ff99' : '#ffe45e'
   }
   guidance(manualCue, 'TEST SWING', batting.center / batting.approachRate)

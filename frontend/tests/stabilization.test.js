@@ -287,6 +287,35 @@ async function withBatter(check) {
   }
 }
 
+test('hand-only transform matches a full rig update throughout a real stroke', async()=>{
+  await withBatter(run=>{
+    assert.equal(run(`(()=>{
+      playSwing('MANUAL','STRAIGHT')
+      for(let i=0;i<600;i++){
+        stepGame(1/120)
+        updateBatAttachment()
+        const p=cricketBat.position.clone(), q=cricketBat.quaternion.clone()
+        batter.updateMatrixWorld(true)
+        const rotation=handBone.getWorldQuaternion(new THREE.Quaternion())
+        const position=handBone.getWorldPosition(new THREE.Vector3())
+          .add(BAT_HAND_POSITION_OFFSET.clone().applyQuaternion(rotation))
+        if(!p.equals(position)||!q.equals(rotation.multiply(batRotationOffsetQuaternion)))return false
+      }
+      return true
+    })()`),true)
+  })
+})
+
+test('unchanged HUD text does not replace the text node',()=>{
+  const {run}=game()
+  assert.equal(run(`(()=>{
+    let writes=0,value=''
+    const node={get textContent(){return value},set textContent(v){writes++;value=v}}
+    for(const text of ['ready','ready','hit','hit'])setStatusText(node,text)
+    return writes===2 && value==='hit'
+  })()`), true)
+})
+
 test('real right-hand stroke passes all phases and recovers the original batting stance', async()=>{
   await withBatter(run=>{
     run(`updateBatAttachment()

@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from launch import LOCAL, camera, healthy, listening, service, lan_addresses
+from game.webcam_batting import WebcamUnavailable
 
 stop = threading.Event()
 done = threading.Event()
@@ -70,6 +71,29 @@ def parent():
         os._exit(1)
 
 
+async def monitor_camera():
+    cam = asyncio.create_task(asyncio.to_thread(camera, stop))
+    ready = False
+    while not stop.is_set():
+        if cam.done():
+            try:
+                code = await cam
+            except WebcamUnavailable:
+                pass
+            else:
+                # A failed capture read ends the webcam loop normally. Binding
+                # failures and detector exceptions must still fail startup.
+                if code != 0:
+                    raise RuntimeError(f'Webcam service failed (exit {code}).')
+            report('@Webcam offline' if ready else '@Keyboard ready')
+            await asyncio.to_thread(stop.wait)
+            return
+        if not ready and listening(LOCAL,8765) and await healthy(LOCAL,8765):
+            report('@Webcam ready')
+            ready = True
+        await asyncio.sleep(.3)
+
+
 async def main():
     for port in (5173,8765,8770):
         if listening(LOCAL, port):
@@ -85,16 +109,7 @@ async def main():
                 if not await healthy(LOCAL,8770):
                     raise RuntimeError('Match server health check failed.')
                 report('@Multiplayer ready')
-                cam = asyncio.create_task(asyncio.to_thread(camera,stop))
-                ready = False
-                while not stop.is_set():
-                    if cam.done():
-                        await cam
-                        raise RuntimeError('Camera stopped. Check access and reconnect the webcam.')
-                    if not ready and listening(LOCAL,8765) and await healthy(LOCAL,8765):
-                        report('@Webcam ready')
-                        ready = True
-                    await asyncio.sleep(.3)
+                await monitor_camera()
         finally:
             stop.set()
             http.shutdown()

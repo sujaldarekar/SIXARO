@@ -7,8 +7,6 @@ using System.Reflection;
 using System.Linq;
 using Microsoft.Win32;
 using System.Drawing;
-[assembly:AssemblyVersion("0.9.0.0")]
-[assembly:AssemblyProduct("SIXARO")]
 class Setup {
     [System.Runtime.InteropServices.DllImport("kernel32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
     static extern uint GetLongPathName(string path,System.Text.StringBuilder result,uint size);
@@ -31,7 +29,10 @@ class Setup {
         try{
             test=args.Contains("--test");
             if(test){
-                app=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Temp","SIXARO QA \u00e9 090");
+                string qaInstall=Environment.GetEnvironmentVariable("SIXARO_QA_INSTALL_DIR");
+                app=String.IsNullOrWhiteSpace(qaInstall)
+                    ?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Temp","SIXARO QA \u00e9 090")
+                    :Path.GetFullPath(qaInstall);
                 links=new[]{app+".lnk"};
             }
 #if REMOVE
@@ -84,20 +85,21 @@ class Setup {
                 browse.Click+=(s,e)=>{using(var dlg=new FolderBrowserDialog()){if(dlg.ShowDialog()==DialogResult.OK)path.Text=Path.Combine(dlg.SelectedPath,"SIXARO");}};
                 var install=new Button{Text="Install",Left=365,Top=166,Width=165,Height=42,BackColor=Color.FromArgb(37,99,235)};
                 install.Click+=(s,e)=>{app=path.Text;form.DialogResult=DialogResult.OK;};
-                form.Controls.AddRange(new Control[]{new Label{Text="SIXARO     /     0.9.0",Left=22,Top=20,AutoSize=true,ForeColor=Color.Cyan,Font=new Font("Segoe UI",21,FontStyle.Bold)},
+                form.Controls.AddRange(new Control[]{new Label{Text="SIXARO     /     "+Release.Version,Left=22,Top=20,AutoSize=true,ForeColor=Color.Cyan,Font=new Font("Segoe UI",21,FontStyle.Bold)},
                     new Label{Text="Install for this user with Desktop and Start Menu shortcuts",AutoSize=true,Left=24,Top=76},path,browse,install});
                 if(form.ShowDialog()!=DialogResult.OK)return 0;
             }
             if(Directory.Exists(app)||links.Any(File.Exists))throw new IOException("Destination or shortcut exists. Choose an unused location and preserve existing shortcuts.");
             Directory.CreateDirectory(app);
             using(var z=new ZipArchive(Assembly.GetExecutingAssembly().GetManifestResourceStream("payload")))z.ExtractToDirectory(app);
+            if(test)File.WriteAllText(Path.Combine(app,"SIXARO-QA-TEST"),"isolated profile");
             foreach(string link in links){
                 dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
                 dynamic l=shell.CreateShortcut(link);l.TargetPath=exe;l.WorkingDirectory=app;l.IconLocation=exe+",0";l.Save();
             }
             if(!test){
                 using(var k=Registry.CurrentUser.CreateSubKey(key)){
-                    k.SetValue("DisplayName","SIXARO");k.SetValue("DisplayVersion","0.9.0");
+                    k.SetValue("DisplayName","SIXARO");k.SetValue("DisplayVersion",Release.Version);
                     k.SetValue("DisplayIcon",exe);k.SetValue("InstallLocation",app);k.SetValue("UninstallString",quote(un));
                 }
                 MessageBox.Show("SIXARO installed. Launch from the Desktop or Start Menu.");

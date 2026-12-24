@@ -14,6 +14,8 @@ class PenDetector:
     ):
 
         self.input_size = 416
+        self._canvas = np.empty((self.input_size, self.input_size, 3), np.uint8)
+        self._input = np.empty((1, 3, self.input_size, self.input_size), np.float32)
         self.confidence_threshold = 0.35
         self.tracking_threshold = 0.25
         self.iou_threshold = 0.45
@@ -45,6 +47,7 @@ class PenDetector:
         print("SIXARO: ONNX Pen Detector Loaded")
 
     def preprocess(self, frame):
+        """Return a borrowed tensor consumed synchronously by detect()."""
 
         height, width = frame.shape[:2]
 
@@ -56,35 +59,22 @@ class PenDetector:
         new_width = int(width * scale)
         new_height = int(height * scale)
 
-        resized = cv2.resize(
-            frame,
-            (new_width, new_height)
-        )
-
-        canvas = np.full(
-            (self.input_size, self.input_size, 3),
-            114,
-            dtype=np.uint8
-        )
-
         pad_x = (self.input_size - new_width) // 2
         pad_y = (self.input_size - new_height) // 2
 
-        canvas[
+        # Reset the letterbox even if the camera changes aspect ratio.
+        self._canvas.fill(114)
+        region = self._canvas[
             pad_y:pad_y + new_height,
             pad_x:pad_x + new_width
-        ] = resized
+        ]
+        cv2.resize(frame, (new_width, new_height), dst=region)
+        # BGR -> RGB and HWC -> CHW are views. Write normalized values directly
+        # into contiguous ONNX input storage, avoiding a copy at session.run.
+        rgb = self._canvas[:, :, ::-1].transpose(2, 0, 1)
+        np.divide(rgb, np.float32(255), out=self._input[0], dtype=np.float32)
 
-        image = cv2.cvtColor(
-            canvas,
-            cv2.COLOR_BGR2RGB
-        )
-
-        image = image.astype(np.float32) / 255.0
-        image = np.transpose(image, (2, 0, 1))
-        image = np.expand_dims(image, axis=0)
-
-        return image, scale, pad_x, pad_y, width, height
+        return self._input, scale, pad_x, pad_y, width, height
 
     def detect(self, frame):
 

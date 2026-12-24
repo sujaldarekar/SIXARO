@@ -22,7 +22,8 @@ function harness(){
  const engine={app:node(),controls:node(),preview:node(),config:{...viewDefaults},offset(){return 0},
   set(k,v){this.config[k]=v},view(){return {}},sound(){},replay:()=>false,status:()=> 'CONNECTED',
   resume(){shown++},leave(){exits++},start(c){starts++;config=c}}
- const ctx=vm.createContext({document,window:node(),G,engine,viewOptions,viewDefaults,preferences,performance,
+ const {version}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'))
+ const ctx=vm.createContext({document,window:node(),G,engine,version,viewOptions,viewDefaults,preferences,performance,
   setTimeout(){},clearTimeout(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)}})
  const source=readFileSync(new URL('../src/arena.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace('export function mount','function mount')
  const shell=vm.runInContext(source+'\nmount(engine)',ctx)

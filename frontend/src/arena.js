@@ -1,4 +1,5 @@
 import * as G from './season.js'
+import {version} from '../package.json'
 import {audioDefaults} from './music.js'
 import {duelKey,portableDuels,mergeDuels} from './transfer.js'
 import {multiplayer} from './multiplayer.js'
@@ -115,7 +116,7 @@ export function mount(engine){
   <nav>${['STATISTICS','ACHIEVEMENTS','MATCH_HISTORY','SETTINGS','CREDITS'].map(nav).join('')}</nav>`
  }
  const pages={MAIN_MENU:home,PAUSED:()=>pane('Match paused',button('resume','Resume Game','primary')+button('restart',game?.mode==='Practice'?'Reset practice':'Restart Match')+(game?.mode==='Practice'?button('endTraining','End session'):'')+nav('SETTINGS')+button('quit','Return to Main Menu')),
- CREDITS:()=>pane('SIXARO • 1.0.0-rc.1',`<p>YOUR SWING. YOUR GAME.</p>
+ CREDITS:()=>pane('SIXARO • '+version,`<p>Cricket beyond the keyboard.</p>
  <p>Local evaluation only. Public distribution pending rights review.</p>`)+
  pane('Your first over',`<ol class="first-over">
  <li><strong>Set up.</strong> Face the webcam in even light. Use a contrasting pen with a clear background. Keep the full stroke in frame and allow space around you.</li>
@@ -124,7 +125,7 @@ export function mount(engine){
  <li><strong>Bowl.</strong> Aim with the arrow keys. Press Space to start and again near 85% power. Move focus off menu fields first.</li>
  <li><strong>Play together.</strong> Share a screen locally or create a private LAN room. Give the guest your displayed address and code.</li>
  <li><strong>Adjust.</strong> Escape pauses offline play. Desktop F10 opens display controls and F11 toggles fullscreen. Settings → Audio adjusts music and effects.</li>
- </ol>`)+pane('Acknowledgments','Three.js, Vite, Python, Node.js, OpenCV, ONNX Runtime, WebView2, websockets and Mixamo. Soundtrack credited provisionally to ikoliks_aj. See THIRD_PARTY_NOTICES.md. Team ratings are fictional.')}
+ </ol>`)+pane('Acknowledgments','Three.js, Vite, Python, Node.js, OpenCV, ONNX Runtime, WebView2, websockets and Mixamo. OpenCV includes FFmpeg under LGPL 2.1. See runtime/cv2/LICENSE-3RD-PARTY.txt. Music from Pixabay, track 400862. See THIRD_PARTY_NOTICES.md. Team ratings are fictional.')}
  const field=(id,label,v,type='text',attrs='')=>`<label>${label}<input id="${id}" type="${type}" value="${esc(v)}" ${attrs}></label>`
  const select=(id,label,values,v)=>`<label>${label}<select id="${id}">${values.map(x=>`<option ${String(x)===String(v)?'selected':''}>${x}</option>`).join('')}</select></label>`
  const val=id=>root.querySelector('#'+id).value
@@ -461,7 +462,7 @@ chase,again:()=>start(game),play:()=>start(),resume:()=>go('GAMEPLAY'),restart:(
  back:()=>flow.state==='PRACTICE_SETUP'&&drill!==-1?actions.academy():go(paused?'PAUSED':flow.state==='MATCH_SETUP'?'TEAM_SELECTION':'MAIN_MENU'),full:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{note('Fullscreen unavailable. Try F11.')}}}
  function draw(){
   const k=flow.state
-  root.innerHTML=`<header>${brand}<small>V 7.0</small><i id="signal"></i>${button('full',document.fullscreenElement?'Exit fullscreen':'⛶ Fullscreen')}${button('PLAYER_PROFILE',save.profile.name+' • #'+save.profile.jersey)}</header><article>${k==='MAIN_MENU'?'':`<div class="row">${button(k==='PAUSED'?'resume':'back','← Back')}<h2>${labels[k]}</h2></div>`}${pages[k]?.()??pane('In development','This mode is not ready yet.')}</article>`
+  root.innerHTML=`<header>${brand}<small>${version}</small><i id="signal"></i>${button('full',document.fullscreenElement?'Exit fullscreen':'⛶ Fullscreen')}${button('PLAYER_PROFILE',save.profile.name+' • #'+save.profile.jersey)}</header><article>${k==='MAIN_MENU'?'':`<div class="row">${button(k==='PAUSED'?'resume':'back','← Back')}<h2>${labels[k]}</h2></div>`}${pages[k]?.()??pane('In development','This mode is not ready yet.')}</article>`
   const article=root.querySelector('article')
   if(article.insertAdjacentHTML&&['MAIN_MENU','MATCH_SETUP','CAREER','TOURNAMENT'].includes(k)){
    article.insertAdjacentHTML('afterbegin',options7(play,running))
@@ -528,7 +529,7 @@ chase,again:()=>start(game),play:()=>start(),resume:()=>go('GAMEPLAY'),restart:(
  engine.controls.append(pauseButton)
  document.body.dataset.screen='LOADING'
  engine.app.inert=true
- root.innerHTML=`<div class="splash">${brand}<h3>YOUR SWING. YOUR GAME.</h3><p id="load6">Preparing stadium</p><progress></progress><p id="signal"></p>${button('MAIN_MENU','Skip intro')}</div>`
+ root.innerHTML=`<div class="splash">${brand}<h3>Cricket beyond the keyboard.</h3><p id="load6">Preparing stadium</p><progress></progress><p id="signal"></p>${button('MAIN_MENU','Skip intro')}</div>`
  status()
  return {flow,status,pause,loading(s,n){const el=root.querySelector('#load6');if(el){el.textContent=s;if(n)root.querySelector('progress').value=n}},
  ready(ok){ready=ok;if(flow.state==='LOADING')go('MAIN_MENU');if(!ok){note('Batter unavailable. Reload to retry.');root.querySelector('header').append(buttonRetry())}},

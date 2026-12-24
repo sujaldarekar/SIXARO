@@ -8,6 +8,10 @@ from tracking.pen_motion_tracker import PenMotionTracker
 from detection.onnx_swing_detector import ONNXSwingDetector
 
 
+class WebcamUnavailable(RuntimeError):
+    """The capture device could not be opened."""
+
+
 class WebcamBatting:
 
     def __init__(self, camera_index=0, *, show_window=True):
@@ -27,7 +31,7 @@ class WebcamBatting:
 
         if not self.cap.isOpened():
             self.cap.release()
-            raise RuntimeError("SIXARO: Webcam not found.")
+            raise WebcamUnavailable("SIXARO: Webcam not found.")
 
         try:
             self.detector = PenDetector()
