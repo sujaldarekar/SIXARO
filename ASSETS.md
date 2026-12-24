@@ -25,7 +25,7 @@ binary assets pending redistribution review.
 Original dataset images and annotations are designated
 CC BY 4.0 under the documented license scope.
 
-The dataset files themselves are not included.
+The dataset includes 121 images and 121 annotations across training, validation and testing splits. A sanitized YOLO configuration is included. Private provider metadata is excluded.
 
 - [License](pen_dataset/LICENSE.md)
 - [Attribution](pen_dataset/ATTRIBUTION.md)
