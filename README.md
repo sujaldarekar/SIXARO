@@ -101,3 +101,7 @@ Third-party assets retain their respective licenses.
 ---
 
 **SIXARO - Cricket beyond the keyboard.**
+
+## AI model preparation
+
+[Model inventory](MODEL_PROVENANCE.md) and [training instructions](MODEL_REPRODUCIBILITY.md). All five model files remain excluded pending [clearance](MODEL_LICENSES.md).

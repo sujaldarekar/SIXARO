@@ -48,3 +48,7 @@ SIXARO source code license.
 
 Asset acquisition and redistribution requirements must
 be resolved before a complete playable public release.
+
+## AI model preparation
+
+The dataset is included. The hand task is optional for legacy prototypes. The webcam pen detector requires best.onnx. See [model locations and hashes](MODEL_PROVENANCE.md).

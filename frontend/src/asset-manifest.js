@@ -168,7 +168,7 @@ export const ASSET_MANIFEST = Object.freeze({
       animations: Object.freeze([]),
       loadingStatus: 'loaded_by_backend',
       source: 'Custom-trained SIXARO YOLO11 pen detector',
-      license: 'Project-owned model weights'
+      license: 'YOLO11 derivative, AGPL-3.0 declared, clearance pending'
     }),
     Object.freeze({
       id: 'backend_hand_landmarker',
@@ -185,7 +185,7 @@ export const ASSET_MANIFEST = Object.freeze({
       animations: Object.freeze([]),
       loadingStatus: 'legacy_unused',
       source: 'Google MediaPipe pre-trained task model',
-      license: 'Apache-2.0 (MediaPipe)'
+      license: 'MediaPipe model terms unverified'
     })
   ]),
 

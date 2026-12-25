@@ -1,0 +1,7 @@
+# RC.2 corresponding source status
+
+Incomplete. This source snapshot includes SIXARO code, runtime requirements, training and export scripts, dataset and [training records](MODEL_REPRODUCIBILITY.md). It makes no binary source offer.
+
+Under [AGPL v3](LICENSE) sections 1 and 4-6, preserve notices, license and warranty disclaimers. Mark modifications and dates and license the covered whole under AGPL. For downloadable object code, plan equivalent access to matching machine-readable Corresponding Source alongside it at no additional charge under section 6(d). Include preferred editable forms, interface definitions, required non-system components and scripts controlling generation, installation and execution. Supply Installation Information where the User Product provisions apply. Section 13 requires a prominent free source opportunity for remote users interacting with a modified network program where applicable.
+
+Before shipping, map each binary to an exact revision and retain matching dependency sources where required, build and packaging scripts, instructions and notices. Resolve model scope and include base and editable trained weights, architecture, training inputs, export settings and toolchain sources as applicable. The license does not expressly classify all training data as source. Preserve the separate dataset terms. Resolve checkpoint privacy without altering originals. Verify recipient access and separately complete installer, native library and other asset reviews. A private branch alone does not establish compliance.

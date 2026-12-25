@@ -85,3 +85,7 @@ Complete installer publication remains pending:
 - Final publication approval
 
 This notice is not a certification of legal compliance.
+
+## AI model preparation
+
+Ultralytics YOLO11 architecture (training/yolo11.yaml), Ultralytics 8.4.239, AGPL-3.0. See [LICENSE](LICENSE) and [model-specific notices](MODEL_LICENSES.md). The trained PyTorch checkpoints are also excluded.
